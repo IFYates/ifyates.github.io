@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Print to reMarkable — Print Any Document Directly to Your Tablet</title>
+  <meta name="description" content="A lightweight Windows virtual printer that turns any document into a clean PDF and sends it straight to your reMarkable Desktop app." />
+  <style>
+    :root {
+      --paper: #f8f7f4;
+      --surface: #ffffff;
+      --ink: #181818;
+      --muted: #5c5b57;
+      --border: #e3e0d8;
+      --accent: #181818;
+      --accent-hover: #333330;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 650;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 580px;
+      margin: 0 auto 32px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+    }
+
+    .requirements-banner {
+      margin: 28px auto 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .requirements-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 16px 0 56px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .step-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px 32px;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature h3 {
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .feature p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .steps,
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 48px 0 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Print to reMarkable</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Windows Virtual Printer</span>
+        <h1>Print anything.<br />Read it on reMarkable.</h1>
+        <p class="subtitle">
+          Skip manual PDF exports and drag-and-drop. Print from any Windows app straight into your reMarkable Desktop library.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">Download Setup</a>
+        </div>
+        <div class="requirements-banner">
+          <span class="requirements-label">Requires</span>
+          <span>Windows 10+ (x64) &amp; the reMarkable Desktop app</span>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="steps">
+        <div class="card">
+          <div class="step-num">01</div>
+          <h2>Click Print</h2>
+          <p>Choose <strong>Print to reMarkable</strong> from any Windows application's print dialog.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">02</div>
+          <h2>Confirm Title</h2>
+          <p>Review or rename the document before it's sent.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">03</div>
+          <h2>Syncs Automatically</h2>
+          <p>The PDF is sent to the reMarkable Desktop app to auto-sync with your tablet.</p>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="feature">
+          <h3>Native PDF Quality</h3>
+          <p>Powered by Windows' built-in Microsoft Print To PDF engine — crisp vector text and exact page layout.</p>
+        </div>
+        <div class="feature">
+          <h3>Zero Background Services</h3>
+          <p>No always-on tray apps or memory-resident daemons. Launches only when you print.</p>
+        </div>
+        <div class="feature">
+          <h3>Auto-Discovers reMarkable</h3>
+          <p>Finds your reMarkable Desktop installation automatically, with an option to browse if needed.</p>
+        </div>
+        <div class="feature">
+          <h3>One-Click Install &amp; Uninstall</h3>
+          <p>Simple elevated setup utility with live status, clean removal, and full setup logging.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>&copy; 2026 IFY</div>
+      <div>Built with .NET</div>
+    </footer>
+  </div>
+</body>
+</html>
